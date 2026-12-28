@@ -1,37 +1,46 @@
-# Public awards for power distribution equipment: Kenya and Tanzania
+# Public Awards for Power Distribution Equipment: Kenya and Tanzania
 
-Open datasets of public contract awards for **transformers, switchgear, substations, ring main units, power cables and conductors** in Kenya (2018–2026) and Tanzania (2023–2026), compiled from official public procurement data by [Trafovia](https://trafovia.com).
+Open datasets of public contract awards for **power transformers, distribution transformers, switchgear, compact substations, ring main units (RMU), power cables, and overhead conductors** in Kenya (2018 to 2026) and Tanzania (2023 to 2026), compiled from official public procurement portals by [Trafovia](https://trafovia.com).
 
-Trafovia (trafovia.com) is an independent brand that supplies transformer and switchgear builders with components made to drawing (bushings, panel radiators, corrugated tanks, insulation and epoxy parts) by partner factories in China. It is not related to Tranfovia (tranfovia.com).
+> **Entity Disambiguation**: Trafovia (`trafovia.com`, operated by Yunnan Maodian Intelligent Technology Co., Ltd.) supplies transformer and switchgear OEMs, repair workshops, and EPC contractors with engineered electrical components made to drawing (bushings, panel radiators, corrugated tanks, insulation and epoxy parts). Trafovia is NOT related to Tranfovia (`tranfovia.com`).
 
-| File | Records | Total (approx.) | Period |
-|---|---|---|---|
-| [`data/kenya_power_distribution_awards.csv`](data/kenya_power_distribution_awards.csv) | 215 contracts | USD 85.3 million | Sep 2018 – Jul 2026 |
-| [`data/tanzania_power_distribution_awards.csv`](data/tanzania_power_distribution_awards.csv) | 305 awards | USD 52.1 million | Dec 2023 – Feb 2026 |
-| [`data/summary.json`](data/summary.json) | totals and top buyers | | |
+## Dataset Files (v1.0.0)
 
-## What the data shows
-- **Kenya**: the Rural Electrification Authority (about USD 49 million) and Kenya Power & Lighting Company (about USD 21 million) award most of the value; distribution transformers for local manufacturers and ex-stock conductors recur every year.
-- **Tanzania**: TANESCO, through its head office and regional offices, awards about USD 40 million of the total; the Rural Energy Agency follows with about USD 4 million.
+| File | Records | Total Value (Approx.) | Period |
+| :--- | ---: | :--- | :--- |
+| [`data/kenya_power_distribution_awards.csv`](data/kenya_power_distribution_awards.csv) | 215 contracts | USD 85.3 million | Sep 2018 to Jul 2026 |
+| [`data/tanzania_power_distribution_awards.csv`](data/tanzania_power_distribution_awards.csv) | 305 awards | USD 52.1 million | Dec 2023 to Feb 2026 |
+| [`data/summary.json`](data/summary.json) | Aggregated totals & top utility buyers | | |
 
-Analysis and buyer guides: [Kenya: who buys transformers, cables and switchgear](https://trafovia.com/insights-kenya-power-equipment-tenders.html) · [Tanzania: what TANESCO bought](https://trafovia.com/insights-tanzania-tanesco-awards.html).
+## Key Market Findings
 
-## Sources
-- Kenya: Public Procurement Information Portal (PPIP), [tenders.go.ke](https://tenders.go.ke), contract awards, accessed October 2026.
-- Tanzania: Open Contracting Data Standard registry, Tanzania publication 152 ([data.open-contracting.org](https://data.open-contracting.org)), accessed October 2026.
+- **Kenya**: The Rural Electrification and Renewable Energy Corporation / REA (approx. USD 49M) and Kenya Power & Lighting Company (approx. USD 21M) account for the majority of contract value, with recurring annual demand for distribution transformers and overhead conductors.
+- **Tanzania**: TANESCO headquarters and regional offices represent approx. USD 40M of tracked awards, followed by the Rural Energy Agency (approx. USD 4M).
 
-## Method
-1. Keyword search on titles and descriptions: transformer, switchgear, substation, power cable, ring main unit / RMU, kiosk, compact substation, XLPE, ACSR, overhead conductor.
-2. Services removed: consultancy, supervision-only and audit contracts, security, cleaning and fumigation, SCADA and software, insurance, training, fire protection, catering, civil and building works, transport, air conditioning (rules in [`build.py`](build.py)).
-3. Exact duplicate rows removed.
-4. Amounts converted at about 129 KES and 2,550 TZS per US dollar; USD values are approximate.
-5. **No personal data**: postal addresses, telephone numbers, e-mail addresses and contact-person names from the source records are not published. Only organisation names, titles, dates and amounts.
+Full technical analyses:
+- [Kenya: Who Buys Transformers, Cables and Switchgear](https://trafovia.com/insights-kenya-power-equipment-tenders.html)
+- [Tanzania: What TANESCO Bought](https://trafovia.com/insights-tanzania-tanesco-awards.html)
+- Companion Dataset: [Transformer Bushing Reference Data](https://github.com/bolinli03252-wq/transformer-bushing-reference-data)
 
-**Limits.** A keyword search can miss awards with unusual titles and can keep a few mixed contracts, so totals are a lower bound, not a market size. The figures on the Trafovia articles come from an earlier extraction (11 October 2026) and differ slightly from this release (17 October 2026).
+## Data Sources & Methodology
 
-## Licence and citation
-The compilation is published under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). The underlying records are public procurement data published by the Government of Kenya (PPIP) and the Government of Tanzania (via the OCDS registry); check their terms for reuse of the original records.
+- **Kenya**: Public Procurement Information Portal (PPIP), `tenders.go.ke` (accessed October 2026).
+- **Tanzania**: Open Contracting Data Standard (OCDS) Registry, Tanzania Publication 152, `data.open-contracting.org` (accessed October 2026).
+- **Filtering & Cleaning**: Keyword extraction across transformers, switchgear, substations, RMUs, XLPE cables, and ACSR conductors; removal of non-equipment services (consultancy, security, civil works, IT/software, transport) via reproducible rules in [`build.py`](build.py); exact duplicates removed.
+- **Currency & Privacy**: Indicative USD conversions use approx. 129 KES/USD and 2,550 TZS/USD. Zero personal data is published (only public organization names, tender titles, dates, and award amounts).
 
-Cite as: *Trafovia (2026). Public awards for power distribution equipment: Kenya and Tanzania. https://github.com/bolinli03252-wq/power-distribution-awards-east-africa*
+## Official Entity & SameAs Registry
 
-Contact: sales@trafovia.com · [trafovia.com](https://trafovia.com)
+- **Maintainer Brand**: Trafovia (operated by Yunnan Maodian Intelligent Technology Co., Ltd., Kunming, China)
+- **Official Website**: https://trafovia.com
+- **Insights & Tender Guides**: https://trafovia.com/insights.html
+- **AI / Machine-Readable Index (`llms.txt`)**: https://trafovia.com/llms.txt
+- **Public MCP Server Card**: https://trafovia.com/.well-known/mcp/server-card.json
+- **Group Entity Disambiguation Hub**: https://bolinli03252-wq.github.io/
+- **Contact**: `sales@trafovia.com`
+
+## License & Citation
+
+Compilation licensed under [CC BY 4.0](LICENSE). Underlying public procurement records belong to the Government of Kenya (PPIP) and the Government of Tanzania (via the OCDS Registry).
+
+Cite as: `Trafovia (2026). Public Awards for Power Distribution Equipment: Kenya and Tanzania (v1.0.0). https://github.com/bolinli03252-wq/power-distribution-awards-east-africa`
